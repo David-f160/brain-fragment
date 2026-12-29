@@ -1,0 +1,28 @@
+<!-- Browser demo snippet: paste into any HTML page next to brain-fragment.js -->
+<script src="../src/brain-fragment.js"></script>
+<div id="bf-demo" style="font-family:system-ui;max-width:420px">
+  <h3>🧠 Teach the brain</h3>
+  <div id="bf-btns"></div>
+  <pre id="bf-out" style="background:#14100c;color:#f5e9d5;padding:12px;border-radius:10px;white-space:pre-wrap"></pre>
+</div>
+<script>
+const brain = BrainFragment.createBrain({ name: 'landing-demo' });
+const kinds = ['house','castle','dragon','parkour'];
+const out = document.getElementById('bf-out');
+function render(msg) {
+  const c = brain.choose(kinds), p = brain.predict();
+  out.textContent = (msg ? msg + '\n' : '') +
+    'Next choice: ' + c.choice + ' — ' + c.why + '\n' +
+    'Prediction: ' + p.kind + ' (' + Math.round(p.confidence*100) + '%)';
+}
+kinds.forEach(k => {
+  ['👍','👎'].forEach((e,i) => {
+    const b = document.createElement('button');
+    b.textContent = e + ' ' + k;
+    b.onclick = () => { brain.observe({type:'build',kind:k});
+      brain.feedback(i===0,{kind:k}); render('Taught: ' + e + ' ' + k); };
+    document.getElementById('bf-btns').appendChild(b);
+  });
+});
+render('Click like/dislike. Watch it form opinions.');
+</script>

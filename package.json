@@ -1,0 +1,1 @@
+{"description":"A tiny learning brain you copy into your game. No API key, no server, no LLM.","keywords":["game-ai","npc","adaptive","procedural","learning","offline"],"license":"SEE LICENSE IN README","main":"src/brain-fragment.js","name":"brain-fragment","scripts":{"demo":"node examples/node-example.js","test":"node test/test.js"},"version":"1.0.0"}
